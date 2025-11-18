@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm tra Năng lực Tin học 7</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f2f5; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        
+        h1 { text-align: center; color: #0056b3; margin-bottom: 10px; }
+        .desc { text-align: center; color: #666; margin-bottom: 30px; font-style: italic; }
+
+        /* Ô nhập tên */
+        .student-info { background: #e9f5ff; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #b8daff; }
+        .student-info label { font-weight: bold; display: block; margin-bottom: 8px; color: #004085; }
+        .student-info input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; box-sizing: border-box; }
+
+        /* Câu hỏi */
+        .question-block { margin-bottom: 25px; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fff; transition: 0.3s; }
+        .question-block:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .question-title { font-weight: bold; font-size: 1.1em; margin-bottom: 15px; color: #333; }
+        
+        .options label { display: block; padding: 10px 15px; margin: 8px 0; cursor: pointer; border: 1px solid #eee; border-radius: 6px; transition: all 0.2s; }
+        .options label:hover { background-color: #f8f9fa; border-color: #ddd; }
+        
+        /* Hiệu ứng khi đã chọn (BỊ KHÓA) */
+        input[type="radio"] { margin-right: 10px; transform: scale(1.2); }
+        
+        /* Class được thêm vào bằng JS khi đã chọn */
+        .locked-container { opacity: 0.8; pointer-events: none; background-color: #fafafa; }
+        input[type="radio"]:checked + span { font-weight: bold; color: #0056b3; }
+        
+        /* Nút nộp bài */
+        .btn-submit { display: block; width: 100%; padding: 15px; background-color: #28a745; color: white; border: none; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 30px; transition: 0.3s; }
+        .btn-submit:hover { background-color: #218838; }
+
+        /* Kết quả */
+        #result { margin-top: 30px; padding: 20px; text-align: center; border-radius: 8px; font-size: 20px; display: none; }
+        .pass { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .fail { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>BÀI KHẢO SÁT TIN HỌC 7</h1>
+    <p class="desc">Lưu ý: Mỗi câu chỉ được chọn 1 lần duy nhất. Hãy suy nghĩ kỹ trước khi bấm!</p>
+    
+    <div class="student-info">
+        <label for="fullName">Họ và tên học sinh:</label>
+        <input type="text" id="fullName" placeholder="Nhập họ tên đầy đủ của em..." autocomplete="off">
+    </div>
+
+    <form id="quizForm">
+
+        <div class="question-block" id="q1">
+            <div class="question-title">Câu 1: Trong các nhóm thiết bị sau, nhóm nào bao gồm toàn bộ là thiết bị vào?</div>
+            <div class="options">
+                <label><input type="radio" name="c1" value="dung" onchange="lockQuestion(this)"><span>Bàn phím, Chuột, Micro, Máy quét</span></label>
+                <label><input type="radio" name="c1" value="sai" onchange="lockQuestion(this)"><span>Màn hình, Máy in, Loa, Máy chiếu</span></label>
+                <label><input type="radio" name="c1" value="sai" onchange="lockQuestion(this)"><span>Bàn phím, Màn hình, Chuột, Máy in</span></label>
+                <label><input type="radio" name="c1" value="sai" onchange="lockQuestion(this)"><span>USB, Ổ cứng, Thẻ nhớ, Đĩa CD</span></label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <div class="question-title">Câu 2: Phần mềm nào dưới đây là Hệ điều hành?</div>
+            <div class="options">
+                <label><input type="radio" name="c2" value="sai" onchange="lockQuestion(this)"><span>Microsoft Word</span></label>
+                <label><input type="radio" name="c2" value="sai" onchange="lockQuestion(this)"><span>Google Chrome</span></label>
+                <label><input type="radio" name="c2" value="dung" onchange="lockQuestion(this)"><span>Windows 10</span></label>
+                <label><input type="radio" name="c2" value="sai" onchange="lockQuestion(this)"><span>Unikey</span></label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q3">
+            <div class="question-title">Câu 3: Hành động nào sau đây được coi là nghiện Internet?</div>
+            <div class="options">
+                <label><input type="radio" name="c3" value="dung" onchange="lockQuestion(this)"><span>Thường xuyên bỏ ăn ngủ, học tập để lên mạng xã hội</span></label>
+                <label><input type="radio" name="c3" value="sai" onchange="lockQuestion(this)"><span>Học tiếng Anh online 1 tiếng mỗi ngày</span></label>
+                <label><input type="radio" name="c3" value="sai" onchange="lockQuestion(this)"><span>Chơi game giải trí 30 phút cuối tuần</span></label>
+                <label><input type="radio" name="c3" value="sai" onchange="lockQuestion(this)"><span>Trao đổi bài tập qua Zalo</span></label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q4">
+            <div class="question-title">Câu 4: Trong Excel, công thức nào dùng để tính trung bình cộng?</div>
+            <div class="options">
+                <label><input type="radio" name="c4" value="sai" onchange="lockQuestion(this)"><span>=SUM(A1:A5)</span></label>
+                <label><input type="radio" name="c4" value="dung" onchange="lockQuestion(this)"><span>=AVERAGE(A1:A5)</span></label>
+                <label><input type="radio" name="c4" value="sai" onchange="lockQuestion(this)"><span>=MAX(A1:A5)</span></label>
+                <label><input type="radio" name="c4" value="sai" onchange="lockQuestion(this)"><span>=MIN(A1:A5)</span></label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q5">
+            <div class="question-title">Câu 5: Để sắp xếp dữ liệu giảm dần, bạn chọn lệnh nào?</div>
+            <div class="options">
+                <label><input type="radio" name="c5" value="sai" onchange="lockQuestion(this)"><span>Filter</span></label>
+                <label><input type="radio" name="c5" value="sai" onchange="lockQuestion(this)"><span>Sort A to Z</span></label>
+                <label><input type="radio" name="c5" value="dung" onchange="lockQuestion(this)"><span>Sort Z to A</span></label>
+                <label><input type="radio" name="c5" value="sai" onchange="lockQuestion(this)"><span>Find and Select</span></label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q6">
+            <div class="question-title">Câu 6: Thuật toán tìm kiếm tuần tự hoạt động như thế nào?</div>
+            <div class="options">
+                <label><input type="radio" name="c6" value="sai" onchange="lockQuestion(this)"><span>Chia danh sách làm đôi để tìm</span></label>
+                <label><input type="radio" name="c6" value="dung" onchange="lockQuestion(this)"><span>Kiểm tra lần lượt từng phần tử từ đầu đến cuối</span></label>
+                <label><input type="radio" name="c6" value="sai" onchange="lockQuestion(this)"><span>Sắp xếp danh sách rồi mới tìm</span></label>
+                <label><input type="radio" name="c6" value="sai" onchange="lockQuestion(this)"><span>Chỉ kiểm tra phần tử đầu và cuối</span></label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q7">
+            <div class="question-title">Câu 7: Địa chỉ của một ô trong bảng tính là giao của:</div>
+            <div class="options">
+                <label><input type="radio" name="c7" value="sai" onchange="lockQuestion(this)"><span>Một hàng và một công thức</span></label>
+                <label><input type="radio" name="c7" value="sai" onchange="lockQuestion(this)"><span>Hai cột liền kề</span></label>
+                <label><input type="radio" name="c7" value="dung" onchange="lockQuestion(this)"><span>Một cột và một hàng (VD: B5)</span></label>
+                <label><input type="radio" name="c7" value="sai" onchange="lockQuestion(this)"><span>Hai hàng liền kề</span></label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q8">
+            <div class="question-title">Câu 8: Hành vi nào KHÔNG phù hợp văn hóa mạng?</div>
+            <div class="options">
+                <label><input type="radio" name="c8" value="sai" onchange="lockQuestion(this)"><span>Tôn trọng ý kiến bạn bè</span></label>
+                <label><input type="radio" name="c8" value="sai" onchange="lockQuestion(this)"><span>Dùng ngôn từ lịch sự</span></label>
+                <label><input type="radio" name="c8" value="sai" onchange="lockQuestion(this)"><span>Chia sẻ thông tin hữu ích</span></label>
+                <label><input type="radio" name="c8" value="dung" onchange="lockQuestion(this)"><span>Công kích, chửi bới người khác</span></label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q9">
+            <div class="question-title">Câu 9: Điều kiện để áp dụng thuật toán tìm kiếm nhị phân là gì?</div>
+            <div class="options">
+                <label><input type="radio" name="c9" value="dung" onchange="lockQuestion(this)"><span>Danh sách đã được sắp xếp</span></label>
+                <label><input type="radio" name="c9" value="sai" onchange="lockQuestion(this)"><span>Danh sách phải có trên 100 phần tử</span></label>
+                <label><input type="radio" name="c9" value="sai" onchange="lockQuestion(this)"><span>Danh sách chỉ chứa số nguyên</span></label>
+                <label><input type="radio" name="c9" value="sai" onchange="lockQuestion(this)"><span>Danh sách chưa sắp xếp</span></label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q10">
+            <div class="question-title">Câu 10: Thiết bị nào vừa là thiết bị vào, vừa là thiết bị ra?</div>
+            <div class="options">
+                <label><input type="radio" name="c10" value="sai" onchange="lockQuestion(this)"><span>Máy in</span></label>
+                <label><input type="radio" name="c10" value="sai" onchange="lockQuestion(this)"><span>Chuột máy tính</span></label>
+                <label><input type="radio" name="c10" value="dung" onchange="lockQuestion(this)"><span>Màn hình cảm ứng</span></label>
+                <label><input type="radio" name="c10" value="sai" onchange="lockQuestion(this)"><span>Loa máy tính</span></label>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="submitQuiz()">NỘP BÀI & XEM ĐIỂM</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    // HÀM KHÓA CÂU HỎI
+    function lockQuestion(radioObj) {
+        // Lấy khung chứa câu hỏi hiện tại
+        var container = radioObj.closest('.question-block');
+        
+        // Tìm tất cả radio button trong câu hỏi đó
+        var radios = container.querySelectorAll('input[type="radio"]');
+        
+        // Vô hiệu hóa tất cả radio
+        radios.forEach(function(r) {
+            r.disabled = true;
+        });
+
+        // Thêm hiệu ứng mờ để báo hiệu đã khóa
+        // container.classList.add('locked-container'); // Bỏ dòng này nếu muốn nhìn rõ đáp án sau khi chọn
+    }
+
+    // HÀM CHẤM ĐIỂM
+    function submitQuiz() {
+        var fullName = document.getElementById("fullName").value.trim();
+        if (fullName === "") {
+            alert("Em chưa điền Họ và Tên. Vui lòng điền tên trước khi nộp bài!");
+            document.getElementById("fullName").focus();
+            return;
+        }
+
+        // Kiểm tra xem học sinh đã làm hết chưa?
+        var totalQuestions = 10;
+        var answered = document.querySelectorAll('input[type="radio"]:checked').length;
+        
+        if (answered < totalQuestions) {
+            var confirmSubmit = confirm("Em chưa làm hết các câu hỏi (" + answered + "/10). Có chắc chắn muốn nộp bài không?");
+            if (!confirmSubmit) return;
+        }
+
+        var score = 0;
+        // Duyệt qua tất cả đáp án đã chọn
+        var userAnswers = document.querySelectorAll('input[type="radio"]:checked');
+        userAnswers.forEach(function(ans) {
+            if (ans.value === "dung") {
+                score++;
+            }
+        });
+
+        // Hiển thị kết quả
+        var resultBox = document.getElementById("result");
+        resultBox.style.display = "block";
+        
+        var msg = "<h2>KẾT QUẢ</h2>";
+        msg += "<p>Học sinh: <b>" + fullName + "</b></p>";
+        msg += "<p>Số câu đúng: <b>" + score + "/" + totalQuestions + "</b></p>";
+        msg += "<p>Điểm số: <b>" + score + " điểm</b></p>";
+
+        resultBox.innerHTML = msg;
+
+        // Đổi màu khung kết quả
+        resultBox.className = (score >= 5) ? "pass" : "fail";
+
+        // Cuộn xuống xem kết quả
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+
+        // Ẩn nút nộp bài để không nộp lại
+        document.querySelector('.btn-submit').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
